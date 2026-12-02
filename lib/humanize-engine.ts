@@ -2,8 +2,10 @@
 // It removes common machine-writing habits, simplifies inflated wording, varies sentence
 // rhythm and applies tone rules, while leaving facts, numbers, links, code and quotes alone.
 
+import {phrases,synonyms,academicSafe,restructure} from './humanize-phrases';
+
 export type Tone='standard'|'casual'|'professional'|'academic'|'simple';
-export type Stats={filler:number;words:number;transitions:number;splits:number;dashes:number;contractions:number};
+export type Stats={phrases:number;structure:number;filler:number;words:number;transitions:number;splits:number;dashes:number;contractions:number};
 export type Result={text:string;stats:Stats;changes:number;englishOnly:boolean};
 
 type Alt=string|string[];
@@ -125,7 +127,7 @@ const words:Rule[]=[
 
 // Extra plain-English swaps for the Simple tone.
 const simple:Rule[]=[
-  ['approximately','about'],['purchase','buy'],['purchases','buys'],['purchased','bought'],['obtain','get'],['obtains','gets'],['obtained','got'],['assist','help'],['assists','helps'],['assisted','helped'],['assistance','help'],
+  ['approximately','about'],['purchased','bought'],['obtain','get'],['obtains','gets'],['obtained','got'],['assist','help'],['assists','helps'],['assisted','helped'],['assistance','help'],
   ['individuals','people'],['regarding','about'],['sufficient','enough'],['demonstrate','show'],['demonstrates','shows'],['demonstrated','showed'],['additional','more'],['consequently','so'],
   ['terminate','end'],['require','need'],['requires','needs'],['required','needed'],['objective','goal'],['objectives','goals'],['methodology','method'],['optimal','best'],['commonly','often'],
   ['frequently','often'],['initial','first'],['initially','at first'],['indicate','show'],['indicates','shows'],['implement','put in place'],['beneficial','helpful'],['enhance','improve'],['enhances','improves'],['enhanced','improved'],
@@ -156,7 +158,7 @@ const wordCount=(s:string)=>(s.match(/\S+/g)||[]).length;
 export function humanize(input:string,tone:Tone,seed=1):Result{
   const rand=rng(seed*2654435761);
   const pick=(a:Alt)=>Array.isArray(a)?a[Math.floor(rand()*a.length)]:a;
-  const stats:Stats={filler:0,words:0,transitions:0,splits:0,dashes:0,contractions:0};
+  const stats:Stats={phrases:0,structure:0,filler:0,words:0,transitions:0,splits:0,dashes:0,contractions:0};
   const latin=(input.match(/[A-Za-z]/g)||[]).length,nonLatin=(input.match(/[؀-ۿ]/g)||[]).length;
   const englishOnly=nonLatin>latin;
 
@@ -187,7 +189,39 @@ export function humanize(input:string,tone:Tone,seed=1):Result{
   text=text.replace(transition.re,(m,pre:string)=>{
     const opts=TRANS[tone].filter(o=>o!==last);const o=pick(opts);last=o;stats.transitions++;return pre+o;
   });
+  // Stock phrases -> human wording.
+  for(const r of phrases){
+    if(r.skip?.includes(tone)||(r.only&&!r.only.includes(tone)))continue;
+    text=text.replace(r.re,(m:string,...args:unknown[])=>{
+      const groups=args.slice(0,-2).map(g=>typeof g==='string'?g:'') as string[];
+      const alts=typeof r.to==='function'?r.to(m,...groups):r.to;
+      const out=pick(alts);
+      if(out.toLowerCase()===m.toLowerCase())return m;
+      stats.phrases++;return matchCase(m,out);
+    });
+  }
+  // Sentence-level restructuring.
+  text=text.split('\n').map(line=>{
+    if(/^\s*(#|\||>)/.test(line))return line;
+    return line.split(/(?<=[.!?]["”)]?)\s+(?=[A-Z"“(])/).map(sentence=>{
+      const lead=sentence.match(/^(\s*(?:[-*+]|\d+[.)])\s+)?/)![0];
+      const out=restructure(sentence.slice(lead.length),tone,(a)=>a[Math.floor(rand()*a.length)]);
+      if(out&&out!==sentence.slice(lead.length)){stats.structure++;return lead+out}
+      return sentence;
+    }).join(' ');
+  }).join('\n');
   words.forEach(run);
+  // Word variety on part of the matches, so the text changes without reading like a thesaurus.
+  const rate={standard:0.55,casual:0.65,professional:0.45,academic:0.3,simple:0.6}[tone];
+  const used=new Map<string,number>();
+  for(const [w,alts] of synonyms){
+    if(tone==='academic'&&academicSafe.has(w))continue;
+    text=text.replace(new RegExp(`\\b${w}\\b`,'gi'),m=>{
+      // Rotate through the original and its alternatives so one word never repeats everywhere.
+      if(rand()>rate)return m;const opts=[...alts,m.toLowerCase()];const out=opts[(used.get(w)??Math.floor(rand()*opts.length))%opts.length];
+      used.set(w,((used.get(w)??0)+1));if(out===m.toLowerCase())return m;stats.words++;return matchCase(m,out);
+    });
+  }
   simple.forEach(run);simpleStarts.forEach(r=>{if(!applies(r))return;text=text.replace(r.re,(m,...a)=>{stats.words++;return (r.to as (m:string,...g:string[])=>string)(m,...(a.slice(0,-2) as string[]))})});
 
   // Dashes used as punctuation become commas.
@@ -224,7 +258,12 @@ export function humanize(input:string,tone:Tone,seed=1):Result{
         let best=-1,bestLen=0,bestScore=1;
         for(const hit of sentence.matchAll(j)){
           const before=wordCount(sentence.slice(0,hit.index));const ratio=before/n;
-          if(ratio<0.25||ratio>0.8)continue;const score=Math.abs(ratio-0.5);
+          if(ratio<0.25||ratio>0.8)continue;
+          // Never split inside a list ("open rates, click-through rates, and conversions").
+          const head=sentence.slice(0,hit.index);const lastComma=head.lastIndexOf(',');
+          if(/,\s+and\s+/i.test(hit[0])&&lastComma>=0&&head.length-lastComma<40)continue;
+          if(wordCount(sentence.slice(hit.index!+hit[0].length))<6)continue;
+          const score=Math.abs(ratio-0.5);
           if(score<bestScore){bestScore=score;best=hit.index!;bestLen=hit[0].length}
         }
         if(best>=0){

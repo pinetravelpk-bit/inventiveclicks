@@ -63,6 +63,8 @@ export default function AiHumanizer(){
 
   const s=result?.stats;
   const summary=s?[
+    s.phrases&&plural(s.phrases,'phrase rewritten','phrases rewritten'),
+    s.structure&&plural(s.structure,'sentence restructured','sentences restructured'),
     s.filler&&plural(s.filler,'filler phrase removed','filler phrases removed'),
     s.words&&plural(s.words,'word or phrase simplified','words and phrases simplified'),
     s.transitions&&plural(s.transitions,'transition varied','transitions varied'),
