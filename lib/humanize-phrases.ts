@@ -134,7 +134,9 @@ export const academicSafe=new Set(['therefore','significant','significantly','nu
 export function restructure(s:string,tone:Tone,pick:<T>(a:T[])=>T):string|null{
   if(tone==='academic')return null;
   // "Whether you are A, B, or C, main clause." -> "Maybe you're A, B or C. Either way, main clause."
-  let m=s.match(/^Whether (you are|you're|you’re|you) (.+?), ((?:finding|choosing|getting|having|the|our|this|we|you|it|a|an|every|there)\b.+)$/i);
+  // Greedy list: the main clause is the part after the LAST comma, and list items
+  // ("a new graduate", "an experienced professional") are never mistaken for it.
+  let m=s.match(/^Whether (you are|you're|you’re|you) (.+), ((?:finding|choosing|getting|having|the|our|this|we|you|it|every|there|your)\b[^,]+)$/i);
   if(m){
     const list=m[2].replace(/,\s+or\s+/i,' or ');const main=m[3].replace(/^\w/,c=>c.toUpperCase());
     if(tone==='professional')return `${main.replace(/[.!?]$/,'')}, whether you're ${list}.`;
