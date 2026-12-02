@@ -30,3 +30,6 @@
 .hz-gate .primary{display:inline-flex;align-items:center;gap:8px}
 @media(max-width:800px){.hz-panes{grid-template-columns:1fr}.hz-pane textarea,.hz-result{min-height:220px}.hz-gate{grid-template-columns:1fr}.hz-actions small{margin-left:0;width:100%}}
 @media(prefers-reduced-motion:reduce){.hz-caret{animation:none}}
+.hz-summary{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:0;list-style:none;font-size:12px;color:#b9c6e0}
+.hz-summary li{display:inline-flex;align-items:center;gap:5px}
+.hz-summary svg{color:#7ee0b8}
