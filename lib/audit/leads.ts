@@ -31,7 +31,7 @@ export function preview(id:string,r:Report):Preview{
     teaser:r.priorities.slice(0,3).map(p=>({label:p.label,category:p.category,status:p.status}))};
 }
 
-export type Lead={at:string;name:string;email:string;phone:string;website:string;score:number;ip:string;userAgent:string};
+export type Lead={at:string;name:string;email:string;phone:string;website:string;score:number;source?:string;ip:string;userAgent:string};
 export function validateLead(b:{name?:unknown;email?:unknown;phone?:unknown}){
   const name=String(b.name||'').trim().replace(/\s+/g,' ').slice(0,100);
   const email=String(b.email||'').trim().toLowerCase().slice(0,254);

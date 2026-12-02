@@ -10,4 +10,15 @@ export const tools=[
    ['Is the audit free?','Yes. You can run several audits a day without an account. Results for the same site are reused for 30 minutes.'],
    ['Can you fix the issues for me?','Yes. Our SEO and web development team can work through the report with you. Use the button under your results to get in touch.'],
   ] as [string,string][]},
+ {slug:'ai-humanizer',name:'AI Humanizer',icon:6,summary:'Free AI humanizer that rewrites AI-generated or stiff text so it reads naturally: better flow, varied sentences and plain wording, with your meaning, facts and structure kept. Five tones, English and Urdu.',
+  faq:[
+   ['What does the AI Humanizer do?','It rewrites text so it reads as if a thoughtful person wrote it. It removes the habits that make writing sound machine-made, such as stock openers, filler phrases, inflated words and repetitive sentence patterns, and it varies sentence length and rhythm. Your meaning, facts, numbers, names and structure stay the same.'],
+   ['Is the AI Humanizer free?','Yes. You can humanize up to 300 words at a time, five times a day, with no account. Add your name, email and phone number to unlock up to 1,500 words per rewrite and 25 rewrites a day, still free.'],
+   ['Will the humanized text pass AI detectors?','We do not promise that, and you should be wary of any tool that does. AI detectors are inconsistent and often flag human writing too. This tool is built to make writing clearer and more natural for readers. If you are writing for a school, university, publisher or employer, follow their rules on AI use and disclosure.'],
+   ['Does it change my meaning or add information?','No. It is instructed to keep every fact, figure, date, name, quotation, link and technical term, not to add new claims or examples, and to keep roughly the same length. Always read the result before you publish it, as you would with any editor.'],
+   ['Which tone should I choose?','Standard suits most web pages, emails and posts. Casual is conversational, good for social media and newsletters. Professional is polished for business and client writing. Academic keeps a formal register and leaves citations untouched. Simple uses plain English for broad audiences.'],
+   ['Does it work in Urdu or Roman Urdu?','Yes. The humanizer replies in the same language and script as your text, so English stays English, Urdu stays Urdu and Roman Urdu stays Roman Urdu.'],
+   ['Is my text stored?','Your text is sent securely to our AI provider to produce the rewrite and is not saved on our website or used to build a profile of you. Avoid pasting passwords, personal identity numbers or other confidential information.'],
+   ['Can I use humanized text for SEO content?','Yes, as a draft to edit. Search engines reward helpful, accurate content written for people. Use the humanizer to improve flow and readability, then add your own experience, examples and expertise, which is what makes content rank and get quoted by AI search.'],
+  ] as [string,string][]},
 ];
