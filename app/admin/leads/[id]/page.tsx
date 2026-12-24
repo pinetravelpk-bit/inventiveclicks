@@ -12,7 +12,6 @@ import {setLeadStatus,addLeadNote,deleteLead,setLeadFollowUp} from '../../action
 export const metadata:Metadata={title:'Lead'};
 
 const link=(v:string)=>/^https?:\/\//i.test(v)||/^[\w-]+\.[a-z]{2,}(\/|$)/i.test(v)?<a href={/^https?:/i.test(v)?v:`https://${v}`} target="_blank" rel="noopener nofollow">{v}</a>:v;
-const plus=(d:number)=>new Date(Date.now()+5*36e5+d*864e5).toISOString().slice(0,10);
 
 export default async function LeadPage({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{saved?:string}>}){
   const {id}=await params;const {saved}=await searchParams;const [l,users,me]=await Promise.all([getLead(id),getUsers(),currentUser()]);if(!l)notFound();
@@ -56,8 +55,8 @@ export default async function LeadPage({params,searchParams}:{params:Promise<{id
             <div className="row2"><label>Date<input type="date" name="followUp" defaultValue={l.followUp}/></label>
               <label>Assigned to<select name="assignedTo" defaultValue={l.assignedTo||me?.id||''}><option value="">Nobody</option>{team.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label></div>
             <div className="adm-quick" style={{margin:0}}><button className="btn pri" type="submit">Save follow-up</button>
-              {([['Tomorrow',1],['In 3 days',3],['Next week',7]] as const).map(([lab,d])=><button key={lab} className="btn sm" type="submit" name="followUp" value={plus(d)}>{lab}</button>)}
-              {l.followUp&&<button className="btn sm" type="submit" name="followUp" value="">Clear</button>}</div>
+              {([['Tomorrow',1],['In 3 days',3],['Next week',7]] as const).map(([lab,d])=><button key={lab} className="btn sm" type="submit" name="quick" value={String(d)}>{lab}</button>)}
+              {l.followUp&&<button className="btn sm" type="submit" name="quick" value="clear">Clear</button>}</div>
           </form>
         </section>
         <section className="adm-card"><h2>Notes</h2><p>Calls, follow-ups and anything to remember. Only the team sees these.</p>

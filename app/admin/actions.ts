@@ -71,8 +71,9 @@ export async function setLeadStatus(form:FormData){
   redirect(`/admin/leads/${id}?saved=status`);
 }
 export async function setLeadFollowUp(form:FormData){
-  // A quick button ("Tomorrow") is sent after the date box, so the last value wins.
-  const u=await requireRole('sales');const id=field(form,'id',40);const vals=form.getAll('followUp').map(v=>String(v).trim());const date=vals[vals.length-1]||'';const assignedTo=field(form,'assignedTo',40);
+  // Quick buttons send quick=1|3|7 (days from today) or quick=clear; otherwise the date box is used.
+  const u=await requireRole('sales');const id=field(form,'id',40);const quick=field(form,'quick',10);const assignedTo=field(form,'assignedTo',40);
+  const date=quick==='clear'?'':/^\d+$/.test(quick)?new Date(Date.now()+5*36e5+Number(quick)*864e5).toISOString().slice(0,10):field(form,'followUp',10);
   const followUp=/^\d{4}-\d{2}-\d{2}$/.test(date)?date:'';
   await updateMeta(id,m=>({...m,followUp,assignedTo}));const l=await getLead(id);
   await logActivity(u,followUp?`Set follow-up for ${followUp}`:'Cleared follow-up',l?.name||id);redirect(`/admin/leads/${id}?saved=followup`);
