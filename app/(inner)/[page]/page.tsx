@@ -9,7 +9,8 @@ import {WhatsAppLink,ConversionBand} from '../../../components/ContactActions';
 import {getContact} from '../../../lib/contact';
 import {withSeo} from '../../../lib/cms';
 const pages={about:{title:'About Inventive Clicks | Creative & Performance Agency',description:'Meet the approach behind Inventive Clicks: creativity, strategy, technology and a clear focus on useful outcomes.'},careers:{title:'Careers | Inventive Clicks',description:'Explore the disciplines, working values and candidate preparation process at Inventive Clicks.'},contact:{title:'Contact Inventive Clicks | Start a Project',description:'Plan your next marketing, creative or website project. Prepare a project brief with Inventive Clicks.'},'privacy-policy':{title:'Privacy Policy | Inventive Clicks',description:'How the Inventive Clicks website handles information and locally generated project briefs.'},'terms-and-conditions':{title:'Terms & Conditions | Inventive Clicks',description:'Information about website use, illustrative work and separately agreed service proposals.'}};
-export const dynamicParams=false;
+// true: with false, Next.js returns 404 for these pages after an admin save revalidates the site.
+export const dynamicParams=true;
 export function generateStaticParams(){return Object.keys(pages).map(page=>({page}))}
 export async function generateMetadata({params}:{params:Promise<{page:string}>}):Promise<Metadata>{const {page}=await params;return pages[page]?withSeo(`/${page}`,{...pages[page],alternates:{canonical:`/${page}`}}):{title:'Not found'}}
 export default async function GeneralPage({params}:{params:Promise<{page:string}>}){const {page}=await params;if(!pages[page])notFound();const contact=await getContact();const businessPhone={href:contact.tel,display:contact.phone};const hasWhatsApp=contact.hasWhatsApp;
