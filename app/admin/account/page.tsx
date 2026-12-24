@@ -1,13 +1,13 @@
 import type {Metadata} from 'next';
 import Shell from '../Shell';
-import {currentUser,ROLES,ROLE_HELP} from '../../../lib/auth';
+import {requireRole,ROLES,ROLE_HELP} from '../../../lib/auth';
 import {changePassword} from '../actions';
 export const metadata:Metadata={title:'My account'};
 
 const PW:Record<string,[string,'ok'|'err']>={ok:['Password changed. Other devices have been signed out.','ok'],wrong:['Your current password is not right.','err'],short:['Use at least 12 characters for the new password.','err'],mismatch:['The two new passwords do not match.','err']};
 
 export default async function Account({searchParams}:{searchParams:Promise<{pw?:string}>}){
-  const {pw}=await searchParams;const u=(await currentUser())!;
+  const {pw}=await searchParams;const u=await requireRole('editor','sales');
   return <Shell active="account" roles={['editor','sales']} title="My account">
     <div className="adm-two">
       <section className="adm-card">

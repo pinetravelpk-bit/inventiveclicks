@@ -5,13 +5,13 @@ import {getLeads,SOURCES,statusLabel,isDue,today,type Source} from '../../lib/le
 import {getSettings} from '../../lib/settings';
 import {getArticlesAll,getPortfolioAll} from '../../lib/cms';
 import {getRange} from '../../lib/analytics';
-import {currentUser,can} from '../../lib/auth';
+import {requireRole,can} from '../../lib/auth';
 import {getSmtp} from '../../lib/notify';
 import {readJson} from '../../lib/store';
 import {ago} from '../../lib/admin';
 
 export default async function Dashboard({searchParams}:{searchParams:Promise<{denied?:string}>}){
-  const {denied}=await searchParams;const u=(await currentUser())!;
+  const {denied}=await searchParams;const u=await requireRole('editor','sales');
   const sales=can(u,'sales'),editor=can(u,'editor'),admin=u.role==='admin';
   const [leads,s,articles,portfolio,auth,range,smtp]=await Promise.all([sales?getLeads():[],getSettings(),getArticlesAll(),getPortfolioAll(),readJson<{hash?:string}>('admin-auth.json',{}),editor?getRange(14):[],getSmtp()]);
   const week=Date.now()-7*864e5,month=Date.now()-30*864e5,t=today();
