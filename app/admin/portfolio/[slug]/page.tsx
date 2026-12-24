@@ -15,7 +15,7 @@ export default async function EditProject({params,searchParams}:{params:Promise<
   const {slug}=await params;const {saved,e}=await searchParams;
   const isNew=slug==='new';const p=isNew?null:(await getPortfolioAll()).find(x=>x.slug===slug);if(!isNew&&!p)notFound();
   const v:Partial<PortfolioItem>=p||{sector:'business',accent:'#6d4ce0',features:[]};
-  return <Shell active="portfolio" title={isNew?'Add project':`Edit: ${p!.name}`} actions={<Link className="btn" href="/admin/portfolio"><ArrowLeft size={16}/> All projects</Link>}>
+  return <Shell active="portfolio" roles={['editor']} title={isNew?'Add project':`Edit: ${p!.name}`} actions={<Link className="btn" href="/admin/portfolio"><ArrowLeft size={16}/> All projects</Link>}>
     <Flash show={saved==='1'}>Saved. The portfolio page is updated.</Flash><Flash show={Boolean(e&&ERR[e])} tone="err">{e?ERR[e]:''}</Flash>
     <form action={savePortfolioItem} className="adm-form">
       <input type="hidden" name="original" value={p?.slug||''}/>

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {AlertTriangle,CheckCircle2,XCircle,Info,Loader2,Printer,RotateCcw,ArrowRight,ExternalLink,Lock,Unlock} from 'lucide-react';
 import type {Report,Check,Status} from '../lib/audit';
 import type {Preview} from '../lib/audit/leads';
+import {getAttribution} from './Tracker';
 
 const STEPS=['Loading the page','Checking HTTPS and security headers','Reading robots.txt and the sitemap','Analysing titles, headings and content','Checking local business signals','Looking up domain age and authority','Checking AEO, GEO and AI readiness','Measuring page weight and images','Crawling internal pages','Testing links and broken pages','Scoring the results'];
 const ICON:Record<Status,React.ReactNode>={pass:<CheckCircle2 size={18}/>,warn:<AlertTriangle size={18}/>,fail:<XCircle size={18}/>,info:<Info size={18}/>};
@@ -44,7 +45,7 @@ export default function SiteAudit(){
   async function unlock(e:React.FormEvent){
     e.preventDefault();if(!prev)return;setUnlocking(true);setLeadError('');
     try{
-      const res=await fetch('/api/tools/audit/unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:prev.id,...lead})});
+      const res=await fetch('/api/tools/audit/unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:prev.id,...lead,src:getAttribution()})});
       const data=await res.json();
       if(!res.ok)throw new Error(data.error||'Something went wrong.');
       try{localStorage.setItem(LEAD_KEY,JSON.stringify(lead))}catch{/* storage unavailable */}

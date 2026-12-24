@@ -10,7 +10,7 @@ export const metadata:Metadata={title:'Portfolio'};
 export default async function PortfolioAdmin({searchParams}:{searchParams:Promise<{deleted?:string}>}){
   const {deleted}=await searchParams;const items=await getPortfolioAll();
   const label=(id:string)=>sectors.find(s=>s.id===id)?.label||id;
-  return <Shell active="portfolio" title={`Portfolio (${items.length})`} actions={<Link className="btn pri" href="/admin/portfolio/new"><Plus size={16}/> Add project</Link>}>
+  return <Shell active="portfolio" roles={['editor']} title={`Portfolio (${items.length})`} actions={<Link className="btn pri" href="/admin/portfolio/new"><Plus size={16}/> Add project</Link>}>
     <Flash show={deleted==='1'}>Project deleted.</Flash>
     <p style={{marginBottom:14}}>The order here is the order on the <a href="/portfolio" target="_blank">portfolio page</a>. The first four also appear on the home page.</p>
     <div className="adm-items">{items.map((p,i)=><div className="adm-item" key={p.slug}>

@@ -2,6 +2,7 @@
 import {useState} from 'react';
 import Link from 'next/link';
 import {AlertTriangle,CheckCircle2,Loader2} from 'lucide-react';
+import {getAttribution} from '../Tracker';
 
 export default function BookingForm({talent,talentName,types}:{talent:string;talentName:string;types:string[]}){
   const [sending,setSending]=useState(false),[error,setError]=useState(''),[done,setDone]=useState(false);
@@ -9,7 +10,7 @@ export default function BookingForm({talent,talentName,types}:{talent:string;tal
     e.preventDefault();setSending(true);setError('');
     const form=e.currentTarget;
     try{
-      const res=await fetch('/api/influencers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'booking',talent,...Object.fromEntries(new FormData(form).entries())})});
+      const res=await fetch('/api/influencers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'booking',talent,...Object.fromEntries(new FormData(form).entries()),src:getAttribution()})});
       const data=await res.json().catch(()=>({error:'Something went wrong.'}));
       if(!res.ok)throw new Error(data.error||'Something went wrong.');
       setDone(true);form.reset();

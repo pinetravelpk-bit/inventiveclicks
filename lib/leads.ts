@@ -19,8 +19,14 @@ export const SOURCES={
 export type Source=keyof typeof SOURCES;
 
 type Raw=Record<string,unknown>&{at?:string;name?:string;email?:string;phone?:string};
-type Meta={status?:Status;notes?:{at:string;text:string}[];deleted?:boolean;updatedAt?:string};
-export type Lead={id:string;source:Source;at:string;name:string;email:string;phone:string;whatsapp:string;company:string;summary:string;fields:[string,string][];status:Status;notes:{at:string;text:string}[]};
+type Meta={status?:Status;notes?:{at:string;text:string;by?:string}[];deleted?:boolean;updatedAt?:string;followUp?:string;assignedTo?:string};
+export type Attribution={landing?:string;ref?:string;utm?:string};
+export type Lead={id:string;source:Source;at:string;name:string;email:string;phone:string;whatsapp:string;company:string;summary:string;fields:[string,string][];status:Status;notes:{at:string;text:string;by?:string}[];followUp:string;assignedTo:string;src:Attribution;page:string};
+export const cleanSrc=(v:unknown):Attribution=>{if(!v||typeof v!=='object')return {};const o=v as Record<string,unknown>;const c=(x:unknown,n:number)=>String(x??'').replace(/[\r\n]/g,' ').slice(0,n);return {landing:c(o.landing,200),ref:c(o.ref,300),utm:c(o.utm,60)}};
+export const srcText=(a:Attribution)=>[a.utm&&`utm: ${a.utm}`,a.ref&&`from ${a.ref}`,a.landing&&`landed on ${a.landing}`].filter(Boolean).join(' · ');
+export const OPEN:Status[]=['new','contacted','qualified'];
+export const today=()=>new Date(Date.now()+5*36e5).toISOString().slice(0,10); // Pakistan date
+export const isDue=(l:Lead)=>Boolean(l.followUp&&l.followUp<=today()&&OPEN.includes(l.status));
 
 const s=(v:unknown)=>Array.isArray(v)?v.join(', '):v==null?'':String(v);
 const idOf=(file:string,r:Raw)=>createHash('sha1').update(`${file}|${r.at}|${r.email}|${r.name}`).digest('hex').slice(0,14);
@@ -66,7 +72,8 @@ export async function getLeads({includeDeleted=false}={}):Promise<Lead[]>{
     if(m.deleted&&!includeDeleted)return null;
     return{id,source,at:s(r.at),name:s(r.name),email:s(r.email),phone:s(r.phone),whatsapp:s(r.whatsapp),company:s(r.company||r.website||r.brandWebsite),
       summary:SUMMARY[source](r),fields:FIELDS[source].map(([l,k])=>[l,s(r[k])] as [string,string]).filter(([,v])=>v),
-      status:m.status||'new',notes:m.notes||[]};
+      status:m.status||'new',notes:m.notes||[],followUp:m.followUp||'',assignedTo:m.assignedTo||'',
+      src:(r.src&&typeof r.src==='object'?r.src:{}) as Attribution,page:s(r.page||(r.src as Attribution|undefined)?.landing)};
   }).filter((x):x is Lead=>Boolean(x)).sort((a,b)=>b.at.localeCompare(a.at));
 }
 export async function getLead(id:string){return (await getLeads()).find(l=>l.id===id)||null}

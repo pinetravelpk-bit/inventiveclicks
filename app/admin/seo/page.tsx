@@ -6,7 +6,7 @@ export const metadata:Metadata={title:'SEO'};
 
 export default async function Seo({searchParams}:{searchParams:Promise<{saved?:string}>}){
   const {saved}=await searchParams;const seo=await getSeo();
-  return <Shell active="seo" title="SEO titles and descriptions">
+  return <Shell active="seo" roles={['editor']} title="SEO titles and descriptions">
     <Flash show={saved==='1'}>SEO saved. Search engines pick up the change on their next visit.</Flash>
     <section className="adm-card"><p>Leave a box empty to keep the page’s built-in title or description. Aim for titles under 60 characters and descriptions of 140–160 characters. Blog posts and portfolio items take their SEO from their own editors.</p></section>
     <form action={saveSeoAction} className="adm-form">

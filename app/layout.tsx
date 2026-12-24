@@ -8,6 +8,7 @@ import './ambient.css';
 import './humanizer.css';
 import {FloatingContact} from '../components/ContactActions';
 import {SettingsProvider,PublicOnly,AnnouncementBar} from '../components/SettingsProvider';
+import Tracker from '../components/Tracker';
 import {JsonLd,siteUrl} from '../components/StructuredData';
 import {organizationSchema,organizationId} from '../lib/business';
 import {getSettings,publicSettings} from '../lib/settings';
@@ -37,6 +38,7 @@ export default async function RootLayout({children}:{children:React.ReactNode}){
       <PublicOnly><AnnouncementBar/></PublicOnly>
       {children}
       <FloatingContact/>
+      <Tracker/>
     </SettingsProvider>
     {ga4 && <><Script src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`} strategy="afterInteractive"/><Script id="ga4" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga4}');`}</Script></>}
     {gtm && <Script id="gtm" strategy="afterInteractive">{`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');`}</Script>}

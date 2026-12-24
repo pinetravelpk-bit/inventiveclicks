@@ -4,6 +4,7 @@ import {Send,CheckCircle2,MessageCircle,AlertTriangle,Loader2} from 'lucide-reac
 import {platforms} from '../lib/platforms';
 import {services} from '../lib/content';
 import {useContact} from './SettingsProvider';
+import {getAttribution} from './Tracker';
 
 // Project enquiries and career applications. Submissions are saved on the server
 // (DATA_DIR/enquiries.jsonl or careers.jsonl) and appear in /admin/leads.
@@ -17,7 +18,7 @@ export default function BriefForm({career=false}:{career?:boolean}){
  async function submit(e:React.FormEvent<HTMLFormElement>){
   e.preventDefault();setError('');setBusy(true);
   try{
-   const res=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values(e.currentTarget),type:career?'career':'enquiry',page:location.pathname})});
+   const res=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values(e.currentTarget),type:career?'career':'enquiry',page:location.pathname,src:getAttribution()})});
    const data=await res.json().catch(()=>({}));
    if(!res.ok){setError(data.error||'Something went wrong. Please try again or contact us on WhatsApp.');return}
    setSent(true);

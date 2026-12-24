@@ -16,7 +16,7 @@ export default async function EditPost({params,searchParams}:{params:Promise<{sl
   const isNew=slug==='new';const a=isNew?null:(await getArticlesAll()).find(x=>x.slug===slug);if(!isNew&&!a)notFound();
   const v:Partial<Article>=a||{published:new Date().toISOString().slice(0,10),category:'Marketing',icon:0,sections:[],takeaways:[]};
   const body=(v.sections||[]).map(([h,t])=>`## ${h}\n${t}`).join('\n\n');
-  return <Shell active="blog" title={isNew?'New post':'Edit post'} actions={<>{a&&!a.draft&&<a className="btn" href={`/blog/${a.slug}`} target="_blank" rel="noopener"><ExternalLink size={16}/> View</a>}<Link className="btn" href="/admin/blog"><ArrowLeft size={16}/> All posts</Link></>}>
+  return <Shell active="blog" roles={['editor']} title={isNew?'New post':'Edit post'} actions={<>{a&&!a.draft&&<a className="btn" href={`/blog/${a.slug}`} target="_blank" rel="noopener"><ExternalLink size={16}/> View</a>}<Link className="btn" href="/admin/blog"><ArrowLeft size={16}/> All posts</Link></>}>
     <Flash show={saved==='1'}>Saved. {a?.draft?'This post is a draft and is not on the website yet.':'The post is live on the blog.'}</Flash><Flash show={Boolean(e&&ERR[e])} tone="err">{e?ERR[e]:''}</Flash>
     <form action={saveArticle} className="adm-form">
       <input type="hidden" name="original" value={a?.slug||''}/>

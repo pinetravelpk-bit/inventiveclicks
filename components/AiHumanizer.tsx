@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {AlertTriangle,Check,Copy,Loader2,LockOpen,RotateCcw,ShieldCheck,Sparkles,Wand2} from 'lucide-react';
 import {humanize,type Result,type Tone} from '../lib/humanize-engine';
+import {getAttribution} from './Tracker';
 
 const TONES:[Tone,string,string][]=[
   ['standard','Standard','Clear, natural everyday writing.'],
@@ -50,7 +51,7 @@ export default function AiHumanizer(){
   async function unlock(e:React.FormEvent){
     e.preventDefault();setLeadError('');setUnlocking(true);
     try{
-      const res=await fetch('/api/tools/humanize/unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead)});
+      const res=await fetch('/api/tools/humanize/unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...lead,src:getAttribution()})});
       const data=await res.json().catch(()=>({}));
       if(!res.ok||!data.token){setLeadError(data.error||'Please check your details and try again.');return}
       write(UNLOCK_KEY,data.token);write(LEAD_KEY,JSON.stringify(lead));

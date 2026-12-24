@@ -3,6 +3,7 @@ import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import {AlertTriangle,CheckCircle2,Loader2,Sparkles,Megaphone} from 'lucide-react';
 import {platforms,niches,followerBands,budgetBands} from '../lib/influencers';
+import {getAttribution} from './Tracker';
 
 type Kind='influencer'|'brand';
 
@@ -19,7 +20,7 @@ export default function InfluencerForms(){
     const body:Record<string,unknown>={type:kind,...Object.fromEntries(fd.entries())};
     if(kind==='brand')body.platforms=fd.getAll('platforms');
     try{
-      const res=await fetch('/api/influencers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      const res=await fetch('/api/influencers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,src:getAttribution()})});
       const data=await res.json().catch(()=>({error:'Something went wrong.'}));
       if(!res.ok)throw new Error(data.error||'Something went wrong.');
       setDone(kind);form.reset();

@@ -7,7 +7,7 @@ export const metadata:Metadata={title:'Blog'};
 
 export default async function BlogAdmin({searchParams}:{searchParams:Promise<{deleted?:string}>}){
   const {deleted}=await searchParams;const items=[...await getArticlesAll()].sort((a,b)=>b.published.localeCompare(a.published));
-  return <Shell active="blog" title={`Blog (${items.length})`} actions={<Link className="btn pri" href="/admin/blog/new"><Plus size={16}/> New post</Link>}>
+  return <Shell active="blog" roles={['editor']} title={`Blog (${items.length})`} actions={<Link className="btn pri" href="/admin/blog/new"><Plus size={16}/> New post</Link>}>
     <Flash show={deleted==='1'}>Post deleted.</Flash>
     {items.length?<div className="adm-table-wrap"><table><thead><tr><th>Published</th><th>Title</th><th>Category</th><th>Status</th><th></th></tr></thead><tbody>
       {items.map(a=><tr key={a.slug}><td className="muted">{a.published}</td><td><Link className="row-link" href={`/admin/blog/${a.slug}`}>{a.title}</Link><small>{a.summary}</small></td><td>{a.category}</td>
