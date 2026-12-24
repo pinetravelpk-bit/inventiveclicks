@@ -19,7 +19,7 @@ export default async function System({searchParams}:{searchParams:Promise<{r?:st
     <section className="adm-card" id="redirects"><h2>Redirects</h2>
       <p>Send visitors and Google from an old address to a new one, for example after renaming a page or moving from an old website. Use 301 for permanent moves (keeps SEO value) and 302 for temporary ones.</p>
       {r&&R[r]&&<p className={`adm-flash ${R[r][1]}`}>{R[r][0]}</p>}
-      <form action={addRedirect} className="adm-form" style={{marginBottom:18}}>
+      <form key={list.length} action={addRedirect} className="adm-form" style={{marginBottom:18}}>
         <div className="row3"><label>Old address<input name="from" required placeholder="/old-page or https://inventiveclicks.com/old-page"/></label><label>New address<input name="to" required placeholder="/services/seo or https://…"/></label><label>Type<select name="code" defaultValue="301"><option value="301">301 Permanent</option><option value="302">302 Temporary</option></select></label></div>
         <label>Note (optional)<input name="note" maxLength={120} placeholder="Why this redirect exists"/></label>
         <div className="adm-quick"><button className="btn pri" type="submit">Add redirect</button></div>

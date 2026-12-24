@@ -33,7 +33,7 @@ export default async function Team({searchParams}:{searchParams:Promise<{saved?:
       </div>
     </section>
     <section className="adm-card"><h2><UserPlus size={17} style={{verticalAlign:'-3px'}}/> Add a team member</h2><p>Share the password with them privately; they can change it under My account.</p>
-      <form action={saveUser} className="adm-form">
+      <form key={users.length} action={saveUser} className="adm-form">
         <div className="row3"><label>Name<input name="name" required placeholder="Ali Khan"/></label><label>Email<input type="email" name="email" required placeholder="ali@inventiveclicks.com"/></label><label>Role<RoleSelect v="sales"/></label></div>
         <label style={{maxWidth:420}}>Password <small>At least 12 characters</small><input type="password" name="password" required minLength={12} autoComplete="new-password"/></label>
         <div className="adm-quick"><button className="btn pri" type="submit">Add member</button></div>

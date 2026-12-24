@@ -47,21 +47,25 @@ export default async function LeadPage({params,searchParams}:{params:Promise<{id
       </div>
       <div>
         <section className="adm-card"><h2>Status</h2><p>Track where this lead is.</p>
-          <form action={setLeadStatus} className="adm-filters" style={{margin:0}}><input type="hidden" name="id" value={l.id}/>
+          <form key={l.status} action={setLeadStatus} className="adm-filters" style={{margin:0}}><input type="hidden" name="id" value={l.id}/>
             <select name="status" defaultValue={l.status}>{STATUSES.map(s=><option key={s} value={s}>{statusLabel[s]}</option>)}</select><button className="btn pri" type="submit">Save</button></form>
         </section>
         <section className="adm-card"><h2>Follow-up</h2><p>When to contact them next. Due leads show on the dashboard and under “Follow-up due”.</p>
-          <form action={setLeadFollowUp} className="adm-form"><input type="hidden" name="id" value={l.id}/>
+          {/* key: remount after a save so the boxes show the saved values */}
+          <form key={`${l.followUp}|${l.assignedTo}`} action={setLeadFollowUp} className="adm-form"><input type="hidden" name="id" value={l.id}/>
             <div className="row2"><label>Date<input type="date" name="followUp" defaultValue={l.followUp}/></label>
               <label>Assigned to<select name="assignedTo" defaultValue={l.assignedTo||me?.id||''}><option value="">Nobody</option>{team.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label></div>
-            <div className="adm-quick" style={{margin:0}}><button className="btn pri" type="submit">Save follow-up</button>
-              {([['Tomorrow',1],['In 3 days',3],['Next week',7]] as const).map(([lab,d])=><button key={lab} className="btn sm" type="submit" name="quick" value={String(d)}>{lab}</button>)}
-              {l.followUp&&<button className="btn sm" type="submit" name="quick" value="clear">Clear</button>}</div>
+            <div className="adm-quick" style={{margin:0}}><button className="btn pri" type="submit">Save follow-up</button></div>
           </form>
+          <div className="adm-quick">
+            {([['Tomorrow','1'],['In 3 days','3'],['Next week','7'],...(l.followUp?[['Clear','clear']]:[])] as [string,string][]).map(([lab,q])=><form key={lab} action={setLeadFollowUp}>
+              <input type="hidden" name="id" value={l.id}/><input type="hidden" name="quick" value={q}/><input type="hidden" name="assignedTo" value={l.assignedTo||me?.id||''}/>
+              <button className="btn sm" type="submit">{lab}</button></form>)}
+          </div>
         </section>
         <section className="adm-card"><h2>Notes</h2><p>Calls, follow-ups and anything to remember. Only the team sees these.</p>
           <div className="adm-notes">{l.notes.length?l.notes.map((n,i)=><div className="adm-note" key={i}><small>{pkTime(n.at)}{n.by?` · ${n.by}`:''}</small>{n.text}</div>):<p>No notes yet.</p>}</div>
-          <form action={addLeadNote} className="adm-form"><input type="hidden" name="id" value={l.id}/><textarea name="note" rows={3} placeholder="e.g. Called on Monday, sending a proposal by Friday" required/><button className="btn pri" type="submit">Add note</button></form>
+          <form key={l.notes.length} action={addLeadNote} className="adm-form"><input type="hidden" name="id" value={l.id}/><textarea name="note" rows={3} placeholder="e.g. Called on Monday, sending a proposal by Friday" required/><button className="btn pri" type="submit">Add note</button></form>
         </section>
         <section className="adm-card"><h2>Delete</h2><p>Removes the lead from this list.</p>
           <form action={deleteLead}><input type="hidden" name="id" value={l.id}/><Confirm message="Delete this lead? It will disappear from the list."><Trash2 size={14}/> Delete lead</Confirm></form>
