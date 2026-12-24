@@ -1,4 +1,5 @@
 import type {Metadata} from 'next';
+import {withSeo} from '../../../lib/cms';
 import Link from 'next/link';
 import {ArrowRight,ExternalLink,Users,BadgeCheck,BarChart3,Handshake} from 'lucide-react';
 import {Breadcrumb,PageHero,CTA,Tag,FAQ,Checklist} from '../../../components/Inner';
@@ -6,7 +7,7 @@ import {JsonLd,BreadcrumbData,siteUrl,ogDefaults} from '../../../components/Stru
 import InfluencerForms from '../../../components/InfluencerForms';
 import {featuredInfluencers,platforms,niches} from '../../../lib/influencers';
 
-export const metadata:Metadata={title:'Influencer Network & Influencer Marketing | Inventive Clicks',description:'Join the Inventive Clicks influencer network or hire influencers for your brand. We match brands with creators on Instagram, TikTok, YouTube and more, and manage briefs, content and reporting.',alternates:{canonical:'/influencers'},openGraph:{...ogDefaults,title:'Influencer Network | Inventive Clicks',description:'Creators and brands, matched with purpose. Join the network or plan an influencer campaign.',url:'/influencers'}};
+const baseMetadata:Metadata={title:'Influencer Network & Influencer Marketing | Inventive Clicks',description:'Join the Inventive Clicks influencer network or hire influencers for your brand. We match brands with creators on Instagram, TikTok, YouTube and more, and manage briefs, content and reporting.',alternates:{canonical:'/influencers'},openGraph:{...ogDefaults,title:'Influencer Network | Inventive Clicks',description:'Creators and brands, matched with purpose. Join the network or plan an influencer campaign.',url:'/influencers'}};
 
 const faq:[string,string][]=[
   ['How do I join the Inventive Clicks influencer network?','Fill in the “I’m an influencer” form on this page with your main platform, profile link, follower range and niche. Our team reviews every profile and contacts you when your audience fits a campaign.'],
@@ -59,3 +60,5 @@ export default function Influencers(){return <>
   <section className="container inner-section faq-section"><div><Tag>QUESTIONS</Tag><h2>Influencer network FAQ</h2></div><FAQ items={faq}/></section>
   <CTA title="Ready to work with creators?" text="Tell us about your audience and goals, and we will plan an influencer campaign that fits."/>
 </>}
+
+export async function generateMetadata():Promise<Metadata>{return withSeo('/influencers',baseMetadata)}

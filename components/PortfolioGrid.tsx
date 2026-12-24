@@ -2,15 +2,17 @@
 import {useCallback,useEffect,useState} from 'react';
 import {X,ChevronLeft,ChevronRight,MapPin,Expand,Code2} from 'lucide-react';
 import type {Project,Sector} from '../lib/portfolio';
+type Item=Project&{image?:string;thumb?:string};
+const shot=(p:Item,size:'sm'|'lg')=>(size==='sm'?p.thumb||p.image:p.image)||`/portfolio/${p.slug}${size==='sm'?'-sm':''}.webp`;
 
-function Browser({p,size}:{p:Project;size:'sm'|'lg'}){
+function Browser({p,size}:{p:Item;size:'sm'|'lg'}){
   return <div className="pf-browser" style={{'--pf-accent':p.accent} as React.CSSProperties}>
     <div className="pf-bar" aria-hidden="true"><i/><i/><i/><span>{p.name}</span></div>
-    <img src={`/portfolio/${p.slug}${size==='sm'?'-sm':''}.webp`} alt={`${p.name} website homepage`} width={size==='sm'?800:1440} height={size==='sm'?500:900} loading={size==='sm'?'lazy':undefined}/>
+    <img src={shot(p,size)} alt={`${p.name} website homepage`} width={size==='sm'?800:1440} height={size==='sm'?500:900} loading={size==='sm'?'lazy':undefined}/>
   </div>;
 }
 
-export default function PortfolioGrid({projects,sectors}:{projects:Project[];sectors:{id:Sector|'all';label:string}[]}){
+export default function PortfolioGrid({projects,sectors}:{projects:Item[];sectors:{id:Sector|'all';label:string}[]}){
   const [sector,setSector]=useState<Sector|'all'>('all');const [open,setOpen]=useState<number|null>(null);
   const shown=sector==='all'?projects:projects.filter(p=>p.sector===sector);
   const label=(s:Sector)=>sectors.find(x=>x.id===s)?.label||s;

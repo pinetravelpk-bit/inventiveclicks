@@ -1,4 +1,5 @@
 import type {Metadata} from 'next';
+import {withSeo} from '../../../../lib/cms';
 import Link from 'next/link';
 import {ArrowRight} from 'lucide-react';
 import {Breadcrumb,CTA,Tag,FAQ,Checklist} from '../../../../components/Inner';
@@ -6,7 +7,7 @@ import {JsonLd,BreadcrumbData,siteUrl,ogDefaults} from '../../../../components/S
 import AiHumanizer from '../../../../components/AiHumanizer';
 import {tools} from '../../../../lib/tools';
 const t=tools.find(x=>x.slug==='ai-humanizer')!;
-export const metadata:Metadata={
+const baseMetadata:Metadata={
   title:'Free AI Humanizer: Make AI Text Sound Natural | Inventive Clicks',
   description:'Free AI humanizer online. Rewrite AI-generated or robotic text so it reads naturally, with better flow and plain wording, while keeping your meaning, facts and structure. Five tones, unlimited, private and no sign-up.',
   alternates:{canonical:'/tools/'+t.slug},
@@ -67,3 +68,5 @@ export default function Page(){return <>
  <section className="container inner-section lf-split"><div><Tag>MORE FREE TOOLS</Tag><h2>Check your whole website too</h2><p className="lf-muted">Our free Website Deep Audit runs over 100 checks for SEO, AI search, speed, security and broken pages, and tells you what to fix first.</p></div><div><Link className="primary" href="/tools/website-audit">Run a free website audit <ArrowRight size={17}/></Link></div></section>
  <CTA title="Need content that ranks, not just reads well?" text="Our content and SEO team writes and edits pages built on real expertise, structured for Google and AI search."/>
 </>}
+
+export async function generateMetadata():Promise<Metadata>{return withSeo('/tools/ai-humanizer',baseMetadata)}

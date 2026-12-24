@@ -184,3 +184,14 @@ body{background-image:radial-gradient(ellipse at 78% 7%,#13357329,transparent 30
 .influencer-card h3{margin:8px 0 0;font-size:18px}.influencer-card a{color:#cdb6ff;font-size:14px;display:inline-flex;gap:5px;align-items:center}
 .influencer-card p{margin:0;color:#a6b2c6;font-size:13px}
 .influencer-meta{display:flex;gap:10px;align-items:center;margin-top:8px}.influencer-meta span{font-size:12px;border-radius:999px;padding:3px 10px;background:#1c2536;color:#c3cbdb}.influencer-meta strong{font-size:18px}
+.hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.form-sent{display:grid;gap:12px;justify-items:start;padding:28px;border:1px solid #5bd6a855;border-radius:20px;background:linear-gradient(135deg,#0d2a24,#0a1424)}
+.form-sent svg{color:#7ee0b8}.form-sent h3{font-size:22px}
+.form-actions .primary:disabled{opacity:.6;cursor:wait}
+.ic-announce{position:relative;z-index:20;display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 44px;background:linear-gradient(90deg,#4b2bb8,#8f3fd1,#2a6fd6);color:#fff;font-size:14px;text-align:center}
+.ic-announce p{color:#fff;margin:0;line-height:1.4}.ic-announce a{color:#fff;font-weight:700;text-decoration:underline}
+.ic-announce button{position:absolute;right:12px;top:50%;translate:0 -50%;color:#fff;opacity:.85;padding:4px}
+.footer-grid>div>.footer-mail{display:block;margin-top:12px;color:#c3cbe0;font-size:13px}
+.footer-social{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px}
+.footer-grid>div>.footer-social a{font-size:12px!important;color:#aeb9cb;text-decoration:underline;text-underline-offset:3px}
+.article-cover-img{width:100%;height:100%;object-fit:cover;border-radius:inherit;position:absolute;inset:0}

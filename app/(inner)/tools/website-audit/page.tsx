@@ -1,10 +1,11 @@
 import type {Metadata} from 'next';
+import {withSeo} from '../../../../lib/cms';
 import {Breadcrumb,CTA,Tag,FAQ,Checklist} from '../../../../components/Inner';
 import {JsonLd,BreadcrumbData,siteUrl,ogDefaults} from '../../../../components/StructuredData';
 import SiteAudit from '../../../../components/SiteAudit';
 import {tools} from '../../../../lib/tools';
 const t=tools[0];
-export const metadata:Metadata={title:'Free Website Audit Tool: Deep SEO & Site Health Check | Inventive Clicks',description:'Free deep website audit: SEO, GEO, AEO, AI search, local SEO, off-page authority, speed, technical SEO, security, links and broken pages across up to 25 pages, with a score and step-by-step fixes.',alternates:{canonical:'/tools/'+t.slug},openGraph:{...ogDefaults,title:'Free Website Deep Audit | Inventive Clicks',description:t.summary,url:'/tools/'+t.slug}};
+const baseMetadata:Metadata={title:'Free Website Audit Tool: Deep SEO & Site Health Check | Inventive Clicks',description:'Free deep website audit: SEO, GEO, AEO, AI search, local SEO, off-page authority, speed, technical SEO, security, links and broken pages across up to 25 pages, with a score and step-by-step fixes.',alternates:{canonical:'/tools/'+t.slug},openGraph:{...ogDefaults,title:'Free Website Deep Audit | Inventive Clicks',description:t.summary,url:'/tools/'+t.slug}};
 export default function Page(){return <>
  <JsonLd data={{'@type':'WebApplication','@id':siteUrl+'/tools/'+t.slug+'#app',name:t.name,url:siteUrl+'/tools/'+t.slug,description:t.summary,applicationCategory:'BusinessApplication',operatingSystem:'Any (web browser)',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},publisher:{'@id':siteUrl+'/#organization'}}}/>
  <BreadcrumbData items={[{name:'Free Tools',path:'/tools'},{name:t.name,path:'/tools/'+t.slug}]}/>
@@ -15,3 +16,5 @@ export default function Page(){return <>
  <section className="container inner-section"><div className="section-top"><div><Tag>QUESTIONS</Tag><h2>Frequently asked questions</h2></div></div><FAQ items={t.faq}/></section>
  <CTA title="Want a full manual SEO audit?" text="Our team reviews rankings, competitors, content and backlinks, then gives you a clear action plan."/>
 </>}
+
+export async function generateMetadata():Promise<Metadata>{return withSeo('/tools/website-audit',baseMetadata)}

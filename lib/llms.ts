@@ -1,6 +1,10 @@
 // Builds /llms.txt (concise index) and /llms-full.txt (full service knowledge) for AI assistants.
-import {business} from './business';
-import {services,projects,articles} from './content';
+import {business as defaultBusiness} from './business';
+import {services,projects,articles as defaultArticles} from './content';
+
+type Biz=typeof defaultBusiness;type Post={slug:string;title:string;summary:string};
+// Set per call from admin settings and blog; defaults keep the old behaviour.
+let business:Biz=defaultBusiness;let articles:Post[]=defaultArticles;
 import {platforms} from './platforms';
 import {serviceGroups} from './service-groups';
 import {tools} from './tools';
@@ -8,7 +12,7 @@ import {tools} from './tools';
 const u=(p:string)=>business.url+p;
 const contactLines=()=>[business.email&&`- Email: ${business.email}`,business.telephone&&`- Phone: ${business.telephone}`,business.address.addressLocality&&`- Location: ${[business.address.streetAddress,business.address.addressLocality,business.address.addressRegion,business.address.addressCountry].filter(Boolean).join(', ')}`,business.areaServed.length&&`- Areas served: ${business.areaServed.join(', ')}`,`- Contact form: ${u('/contact')}`].filter(Boolean);
 
-export function llmsIndex(){
+export function llmsIndex(b:Biz=defaultBusiness,posts:Post[]=defaultArticles){business=b;articles=posts;
   const groups=serviceGroups.map(g=>[`### ${g.name}`,...services.filter(s=>g.slugs.includes(s.slug)).map(s=>`- [${s.name}](${u('/services/'+s.slug)}): ${s.summary}`)].join('\n'));
   const grouped=new Set(serviceGroups.flatMap(g=>g.slugs));
   const other=services.filter(s=>!grouped.has(s.slug));
@@ -25,7 +29,7 @@ export function llmsIndex(){
   ].join('\n');
 }
 
-export function llmsFull(){
+export function llmsFull(b:Biz=defaultBusiness){business=b;
   const svc=services.map(s=>[
     `## ${s.name}`,`URL: ${u('/services/'+s.slug)}`,'',s.summary,'',s.intro,'',`Who it is for: ${s.audience}`,'',
     '### What is included',...s.offerings.map(([t,d])=>`- ${t}: ${d}`),'',

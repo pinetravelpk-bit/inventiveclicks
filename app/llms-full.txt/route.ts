@@ -1,3 +1,5 @@
 import {llmsFull} from '../../lib/llms';
-export const dynamic='force-static';
-export function GET(){return new Response(llmsFull(),{headers:{'Content-Type':'text/plain; charset=utf-8'}})}
+import {businessFrom} from '../../lib/business';
+import {getSettings} from '../../lib/settings';
+export const revalidate=3600;
+export async function GET(){return new Response(llmsFull(businessFrom(await getSettings())),{headers:{'Content-Type':'text/plain; charset=utf-8'}})}
