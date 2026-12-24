@@ -8,7 +8,8 @@ import {Header,Footer} from './SiteChrome';
 import {services as servicePages} from '../lib/content';
 import type {Article,PortfolioItem} from '../lib/cms';
 import {platforms} from '../lib/platforms';
-import {heroLead,whyIntro,whyUs,industries,process,aiSearch,local,homeFaq,toolsPromo,influencerPromo} from '../lib/home-content';
+import {process} from '../lib/home-content';
+import type {HomeContent} from '../lib/blocks';
 import NextLink from 'next/link';
 import {useState, type CSSProperties} from 'react';
 import {ArrowRight,Play,Search,Lightbulb,Settings,ChartNoAxesCombined,Check,Link,MessageCircle,Heart,Compass,Layers,Globe2,ClipboardCheck,MousePointerClick,BarChart3,Bot,MapPin,Gauge,Sparkles,Users} from 'lucide-react';
@@ -25,7 +26,7 @@ function ArtIcon({index,className=''}:{index:number,className?:string}){return <
 function Pill({children}:{children:React.ReactNode}){return <span className="pill"><span>◈</span> {children}</span>}
 function Outline({children,href}:{children:React.ReactNode,href:string}){return <NextLink className="outline" href={href}>{children}<ArrowRight size={17}/></NextLink>}
 
-export default function Home({articles,portfolio}:{articles:Article[];portfolio:PortfolioItem[]}){const [slide,setSlide]=useState(0);const picked=['pinetravel','estaff','mrppc','availjob'].map(s=>portfolio.find(p=>p.slug===s)).filter(Boolean) as PortfolioItem[];const featured=picked.length===4?picked:portfolio.slice(0,4);
+export default function Home({articles,portfolio,content}:{articles:Article[];portfolio:PortfolioItem[];content:HomeContent}){const {heroLead,whyIntro,whyUs,industries,aiSearch,local,homeFaq,toolsPromo,influencerPromo}=content;const [slide,setSlide]=useState(0);const picked=['pinetravel','estaff','mrppc','availjob'].map(s=>portfolio.find(p=>p.slug===s)).filter(Boolean) as PortfolioItem[];const featured=picked.length===4?picked:portfolio.slice(0,4);
 return <><Motion/><Header/>
 <main>
 <section id="home" className="hero"><div className="ic-aurora" aria-hidden="true"/><div className="container hero-inner"><div className="hero-stage"><div className={`hero-art hd-hero ${slide===1?'cube':''}`} role="img" aria-label={slide===0?'High definition creative portrait with flowing neon blue, violet and pink light':'Luminous three-dimensional Inventive Clicks glass cube'}>{slide===0&&<VeinGlow/>}{slide===1&&<GlassCube className="gc-hero"/>}</div><div className="hero-orbit" aria-hidden="true"/>{slide===0&&<div className="growth-glass ic-float"><ChartNoAxesCombined size={23}/><span>Turn <em>Clicks into</em> Customers</span><small><i/><i/><i/> Creativity meets performance</small></div>}<span className="hero-note" aria-hidden="true">Creativity<br/>Drives<br/>Growth <span>↝</span></span></div>

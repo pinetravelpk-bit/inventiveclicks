@@ -4,7 +4,8 @@ import {cache} from 'react';
 import type {Metadata} from 'next';
 import {readJson,writeJson} from './store';
 import {projects as builtInProjects,type Project} from './portfolio';
-import {articles as builtInArticles} from './content';
+import {articles as builtInArticles,services as builtInServices,type Service} from './content';
+import {platforms as builtInPlatforms,type Platform} from './platforms';
 
 // ---------- Portfolio ----------
 export type PortfolioItem=Project&{image?:string;thumb?:string;hidden?:boolean};
@@ -37,3 +38,19 @@ export async function withSeo(path:string,base:Metadata):Promise<Metadata>{
   if(o.title)og.title=o.title;if(o.description)og.description=o.description;if(o.ogImage)og.images=[{url:o.ogImage}];
   return{...base,...(o.title?{title:{absolute:o.title}}:{}),...(o.description?{description:o.description}:{}),openGraph:og as Metadata['openGraph'],...(o.noindex?{robots:{index:false,follow:true}}:{})};
 }
+
+// ---------- Services and platforms ----------
+// Edits override the built-in content field by field; anything not edited stays as coded.
+type Seo={hidden?:boolean;seoTitle?:string;seoDescription?:string};
+export type ServiceEdit=Partial<Pick<Service,'eyebrow'|'headline'|'summary'|'intro'|'audience'|'offerings'|'deliverables'|'faq'>>&Seo&{updatedAt?:string};
+export type PlatformEdit=Partial<Pick<Platform,'headline'|'summary'|'organic'|'paid'|'optimization'|'note'|'faq'>>&Seo&{updatedAt?:string};
+export const getServiceEdits=cache(async()=>readJson<Record<string,ServiceEdit>>('services.json',{}));
+export const getPlatformEdits=cache(async()=>readJson<Record<string,PlatformEdit>>('platforms.json',{}));
+export const saveServiceEdits=(e:Record<string,ServiceEdit>)=>writeJson('services.json',e);
+export const savePlatformEdits=(e:Record<string,PlatformEdit>)=>writeJson('platforms.json',e);
+const clean=<T extends object>(o:T)=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!==undefined&&v!==''&&!(Array.isArray(v)&&!v.length)));
+export const getServicesAll=cache(async()=>{const e=await getServiceEdits();return builtInServices.map(s=>({...s,...clean(e[s.slug]||{})}) as Service&Seo)});
+export const getServices=cache(async()=>(await getServicesAll()).filter(s=>!s.hidden));
+export const getPlatformsAll=cache(async()=>{const e=await getPlatformEdits();return builtInPlatforms.map(p=>({...p,...clean(e[p.slug]||{})}) as Platform&Seo)});
+export const getPlatforms=cache(async()=>(await getPlatformsAll()).filter(p=>!p.hidden));
+export async function hiddenSlugs(){const [s,p]=await Promise.all([getServiceEdits(),getPlatformEdits()]);return{services:Object.keys(s).filter(k=>s[k].hidden),platforms:Object.keys(p).filter(k=>p[k].hidden)}}

@@ -12,7 +12,7 @@ import Tracker from '../components/Tracker';
 import {JsonLd,siteUrl} from '../components/StructuredData';
 import {organizationSchema,organizationId} from '../lib/business';
 import {getSettings,publicSettings} from '../lib/settings';
-import {withSeo} from '../lib/cms';
+import {withSeo,hiddenSlugs} from '../lib/cms';
 import {services} from '../lib/content';
 
 const base: Metadata = { icons: { icon: [{ url: '/favicon-32.png', sizes: '32x32', type: 'image/png' }, { url: '/favicon-48.png', sizes: '48x48', type: 'image/png' }], apple: '/apple-touch-icon.png' }, title: 'Inventive Clicks | Digital Marketing, SEO & Web Development', description: 'A creative and performance digital agency. Digital marketing, SEO, PPC, web development, branding, e-commerce and remote staffing.', applicationName: 'Inventive Clicks', metadataBase: new URL('https://inventiveclicks.com'), alternates:{canonical:'/'}, openGraph:{type:'website',siteName:'Inventive Clicks',locale:'en_US'}, twitter:{card:'summary_large_image'}, robots:{index:true,follow:true,googleBot:{index:true,follow:true,'max-snippet':-1,'max-image-preview':'large','max-video-preview':-1}}, formatDetection:{telephone:false} };
@@ -30,11 +30,12 @@ const safeId = (v: string, re: RegExp) => (re.test(v) ? v : '');
 
 export default async function RootLayout({children}:{children:React.ReactNode}){
   const s = await getSettings();
+  const hidden = await hiddenSlugs();
   const ga4 = safeId(s.ga4, /^G-[A-Z0-9]{4,20}$/), gtm = safeId(s.gtm, /^GTM-[A-Z0-9]{4,12}$/);
   return <html lang="en"><body>
     <JsonLd data={organizationSchema(services.map(x=>x.name), s)}/>
     <JsonLd data={{'@type':'WebSite','@id':siteUrl+'/#website',name:s.name,url:siteUrl,inLanguage:'en',description:s.description,publisher:{'@id':organizationId}}}/>
-    <SettingsProvider value={publicSettings(s)}>
+    <SettingsProvider value={{...publicSettings(s),hidden}}>
       <PublicOnly><AnnouncementBar/></PublicOnly>
       {children}
       <FloatingContact/>

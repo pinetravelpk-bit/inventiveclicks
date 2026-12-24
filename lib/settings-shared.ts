@@ -27,7 +27,7 @@ export const defaultSettings:Settings={
 export const mergeSettings=(s:Partial<Settings>):Settings=>({...defaultSettings,...s,social:{...defaultSettings.social,...(s.social||{})},announcement:{...defaultSettings.announcement,...(s.announcement||{})}});
 
 // What client components need (no secrets live in settings, but keep it small).
-export type PublicSettings=Pick<Settings,'name'|'phone'|'whatsapp'|'email'|'social'|'announcement'>;
+export type PublicSettings=Pick<Settings,'name'|'phone'|'whatsapp'|'email'|'social'|'announcement'>&{hidden?:{services:string[];platforms:string[]}};
 export const publicSettings=(s:Settings):PublicSettings=>({name:s.name,phone:s.phone,whatsapp:s.whatsapp,email:s.email,social:s.social,announcement:s.announcement});
 
 // Phone helpers shared by server and client code.

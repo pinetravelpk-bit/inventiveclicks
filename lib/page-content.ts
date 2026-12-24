@@ -130,3 +130,28 @@ export const contactLastFaq:[string,string][]=[
   ['Can I visit your office?','Meetings in person can be arranged for clients in Pakistan by appointment. Most work, including with US clients, runs online with scheduled calls and shared review links.'],
   ['Do you offer discounts for startups or charities?','We scope the smallest piece of work that will move the goal, which is usually the best saving. Where a cause or an early-stage budget calls for it, we will say what is possible in the proposal.'],
 ];
+
+/* About page: story, values and FAQ (moved from components/PageGuides.tsx so the admin can edit them). */
+export const aboutStory:[string,string][]=[
+  ['How did Inventive Clicks start?','Inventive Clicks grew out of a simple frustration. Businesses were buying marketing, design and development from different suppliers who never spoke to each other: a website built without thinking about search, campaigns sending traffic to pages that could not convert it, brand work that looked good in a presentation and fell apart on a product page. The result was wasted budget and a client left to coordinate specialists who each believed their piece was finished. We set out to be the team that owns the whole outcome.'],
+  ['What do we actually do?','We plan and deliver digital growth work across thirty connected services: digital marketing strategy, SEO, PPC and paid social, social media marketing, influencer marketing, e-commerce and marketplace marketing, website and app development, UI/UX design, branding and graphic design, content creation, video and motion graphics, marketing automation, CRM integration, website maintenance and remote staffing. Clients choose one service or a connected scope; either way the thinking behind it is the same.'],
+  ['How do we work?','Every engagement starts with a conversation about the business goal, not the deliverable. From there we audit what already exists, write a proposal that lists the scope, review stages, responsibilities and measures of success, and deliver in stages so you see work early. Reporting is in plain language and always ends with a recommendation for what to do next. You own every account, file and website we touch.'],
+  ['Who do we work with?','Our clients range from clinics, staffing agencies and travel companies to tax and professional-services firms, e-commerce brands, local businesses and startups, in Pakistan and the United States. The industries differ; the need is the same: more of the right customers, found through search, social and referrals, converted by a website that works and served by a team that follows up.'],
+  ['What makes us different?','Three things. First, we connect disciplines that are usually sold separately, so strategy, creative and technology support one another. Second, we build for the way people search now, including Google, Google Maps, voice assistants and AI tools such as ChatGPT and Perplexity, not just the search results of five years ago. Third, we are transparent about scope, ownership and results, because long relationships are built on clarity rather than surprises.'],
+];
+export const aboutValues:[string,string][]=[
+  ['Clarity before activity','We define the problem and the purpose before building a list of deliverables.'],
+  ['Evidence over opinion','Audits, analytics and customer questions shape the plan; taste decides only what evidence cannot.'],
+  ['Built to be found','Every page, post and campaign is structured for search engines and AI assistants from the start.'],
+  ['Conversion is the point','Enquiry, booking and purchase journeys are designed in, not added at the end.'],
+  ['You own everything','Websites, ad accounts, data, designs and content stay in your name, always.'],
+  ['Plain-language reporting','You should understand what changed, why it matters and what we recommend next.'],
+];
+export const aboutFaq:[string,string][]=[
+  ['Where is Inventive Clicks based?','We work from Pakistan and serve clients across Pakistan and the United States. Projects run online with calls, shared review links and plain-language reporting, so location never limits the work.'],
+  ['Do you work with small businesses or only larger companies?','Both. A local clinic, a single-location restaurant and a national staffing company have different budgets but the same need for clear scope and measurable results. Proposals are sized to the work required.'],
+  ['Can you take over from another agency?','Yes. We audit what exists, secure access to your accounts in your name, and plan a staged handover so campaigns, rankings and content are protected during the transition.'],
+  ['What does a first conversation involve?','Around thirty minutes on your goals, current challenges, audience, timeline and the resources already in place. You leave with a clear view of what we would recommend and what it would involve.'],
+  ['How do you charge?','By scope. After discovery we send a written proposal listing deliverables, timeline and fees. Ongoing services such as SEO, PPC management, social media and remote staffing are monthly; projects such as websites and branding are fixed-scope.'],
+  ['Do you build in-house or outsource?','Our core team covers strategy, SEO, paid media, social, content, design and development. Specialist partners are brought in for specific needs such as photography or video production, always under our management and quality control.'],
+];

@@ -16,6 +16,10 @@ import {saveUpload} from '../../lib/store';
 import {getSmtp,saveSmtp,sendMail,type Smtp} from '../../lib/notify';
 import {getRedirects,saveRedirects,normPath} from '../../lib/redirects';
 import {field,lines,slugify} from '../../lib/admin';
+import {PAGES,DEFAULTS as BLOCK_DEFAULTS,getSaved as getSavedBlocks,saveBlocks} from '../../lib/blocks';
+import {getServiceEdits,saveServiceEdits,getPlatformEdits,savePlatformEdits,type ServiceEdit,type PlatformEdit} from '../../lib/cms';
+import {services as builtInServices} from '../../lib/content';
+import {platforms as builtInPlatforms} from '../../lib/platforms';
 
 const refreshSite=()=>revalidatePath('/','layout');
 const ip=async()=>{const h=await headers();return h.get('cf-connecting-ip')||h.get('x-real-ip')||'local'};
@@ -214,4 +218,55 @@ export async function saveSeoAction(form:FormData){
     if(title||description||noindex)seo[path]={title,description,noindex};else delete seo[path];
   }
   await saveSeo(seo);refreshSite();await logActivity(u,'Updated SEO titles and descriptions');redirect('/admin/seo?saved=1');
+}
+
+// ---------- Content: home/about blocks, services, platforms ----------
+const parsePairs=(v:FormDataEntryValue|null):[string,string][]=>{try{const a=JSON.parse(String(v||'[]'));return Array.isArray(a)?a.map((r:unknown[])=>[String(r?.[0]??'').trim().slice(0,300),String(r?.[1]??'').trim().slice(0,4000)] as [string,string]).filter(([x,y])=>x||y).slice(0,60):[]}catch{return []}};
+const parseParagraphs=(v:FormDataEntryValue|null)=>String(v??'').replace(/\r/g,'').split(/\n\s*\n/).map(x=>x.replace(/\s*\n\s*/g,' ').trim()).filter(Boolean).slice(0,30);
+const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
+
+export async function savePageBlocks(form:FormData){
+  const u=await requireRole('editor');const id=field(form,'page',10);const page=PAGES.find(p=>p.id===id);if(!page)redirect('/admin/pages');
+  const saved=await getSavedBlocks();let changed=0;
+  for(const f of page.sections.flatMap(s=>s.fields)){
+    const raw=form.get(f.key);const v=f.type==='pairs'?parsePairs(raw):f.type==='paragraphs'?parseParagraphs(raw):f.type==='lines'?lines(raw).slice(0,60):String(raw??'').trim().slice(0,f.type==='text'?300:4000);
+    if(same(v,BLOCK_DEFAULTS[f.key])){if(f.key in saved){delete saved[f.key];changed++}}else if(!same(v,saved[f.key])){saved[f.key]=v;changed++}
+  }
+  await saveBlocks(saved);refreshSite();await logActivity(u,`Edited ${page.label.toLowerCase()} text`,`${changed} field${changed===1?'':'s'} changed`);redirect(`/admin/pages/${id}?saved=1`);
+}
+export async function resetPageBlocks(form:FormData){
+  const u=await requireRole('editor');const id=field(form,'page',10);const page=PAGES.find(p=>p.id===id);if(!page)redirect('/admin/pages');
+  const saved=await getSavedBlocks();for(const f of page.sections.flatMap(s=>s.fields))delete saved[f.key];
+  await saveBlocks(saved);refreshSite();await logActivity(u,`Reset ${page.label.toLowerCase()} text to the original`);redirect(`/admin/pages/${id}?reset=1`);
+}
+
+export async function saveService(form:FormData){
+  const u=await requireRole('editor');const slug=field(form,'slug',80);const base=builtInServices.find(s=>s.slug===slug);if(!base)redirect('/admin/services');
+  const next={eyebrow:field(form,'eyebrow',120),headline:field(form,'headline',200),summary:field(form,'summary',500),intro:field(form,'intro',2000),audience:field(form,'audience',1000),
+    offerings:parsePairs(form.get('offerings')),deliverables:lines(form.get('deliverables')).slice(0,30),faq:parsePairs(form.get('faq'))};
+  const edit:ServiceEdit={};
+  for(const [k,v] of Object.entries(next))if(!same(v,(base as unknown as Record<string,unknown>)[k])&&!(Array.isArray(v)?!v.length:!v))(edit as Record<string,unknown>)[k]=v;
+  const seoTitle=field(form,'seoTitle',120),seoDescription=field(form,'seoDescription',320);if(seoTitle)edit.seoTitle=seoTitle;if(seoDescription)edit.seoDescription=seoDescription;
+  if(form.get('hidden')==='on')edit.hidden=true;
+  const all=await getServiceEdits();if(Object.keys(edit).length){edit.updatedAt=new Date().toISOString();all[slug]=edit}else delete all[slug];
+  await saveServiceEdits(all);refreshSite();await logActivity(u,'Edited service page',`${base.name}${edit.hidden?' (hidden)':''}`);redirect(`/admin/services/${slug}?saved=1`);
+}
+export async function resetService(form:FormData){
+  const u=await requireRole('editor');const slug=field(form,'slug',80);const all=await getServiceEdits();delete all[slug];await saveServiceEdits(all);refreshSite();
+  await logActivity(u,'Reset service page to the original',builtInServices.find(s=>s.slug===slug)?.name||slug);redirect(`/admin/services/${slug}?reset=1`);
+}
+export async function savePlatform(form:FormData){
+  const u=await requireRole('editor');const slug=field(form,'slug',80);const base=builtInPlatforms.find(p=>p.slug===slug);if(!base)redirect('/admin/services');
+  const next={headline:field(form,'headline',200),summary:field(form,'summary',800),organic:lines(form.get('organic')).slice(0,30),paid:lines(form.get('paid')).slice(0,30),
+    optimization:lines(form.get('optimization')).slice(0,30),note:field(form,'note',800),faq:parsePairs(form.get('faq'))};
+  const edit:PlatformEdit={};
+  for(const [k,v] of Object.entries(next))if(!same(v,(base as unknown as Record<string,unknown>)[k])&&!(Array.isArray(v)?!v.length:!v))(edit as Record<string,unknown>)[k]=v;
+  const seoTitle=field(form,'seoTitle',120),seoDescription=field(form,'seoDescription',320);if(seoTitle)edit.seoTitle=seoTitle;if(seoDescription)edit.seoDescription=seoDescription;
+  if(form.get('hidden')==='on')edit.hidden=true;
+  const all=await getPlatformEdits();if(Object.keys(edit).length){edit.updatedAt=new Date().toISOString();all[slug]=edit}else delete all[slug];
+  await savePlatformEdits(all);refreshSite();await logActivity(u,'Edited platform page',`${base.name}${edit.hidden?' (hidden)':''}`);redirect(`/admin/platforms/${slug}?saved=1`);
+}
+export async function resetPlatform(form:FormData){
+  const u=await requireRole('editor');const slug=field(form,'slug',80);const all=await getPlatformEdits();delete all[slug];await savePlatformEdits(all);refreshSite();
+  await logActivity(u,'Reset platform page to the original',builtInPlatforms.find(p=>p.slug===slug)?.name||slug);redirect(`/admin/platforms/${slug}?reset=1`);
 }

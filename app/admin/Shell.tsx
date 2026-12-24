@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {LayoutDashboard,Inbox,Settings,Briefcase,Newspaper,Search,LogOut,ExternalLink,BarChart3,Users,History,Wrench,UserCircle} from 'lucide-react';
+import {LayoutDashboard,Inbox,Settings,Briefcase,Newspaper,Search,LogOut,ExternalLink,BarChart3,Users,History,Wrench,UserCircle,FileText,Layers} from 'lucide-react';
 import {requireRole,ROLES,type Role,type Session} from '../../lib/auth';
 import {getLeads,isDue} from '../../lib/leads';
 import {logout} from './actions';
@@ -7,7 +7,7 @@ import {logout} from './actions';
 type Item=[string,string,typeof Inbox,Role[]];
 const GROUPS:[string,Item[]][]=[
   ['',[['','Dashboard',LayoutDashboard,['editor','sales']],['leads','Leads',Inbox,['sales']],['analytics','Analytics',BarChart3,['editor']]]],
-  ['Content',[['portfolio','Portfolio',Briefcase,['editor']],['blog','Blog',Newspaper,['editor']],['seo','SEO',Search,['editor']]]],
+  ['Content',[['pages','Home & About',FileText,['editor']],['services','Services & platforms',Layers,['editor']],['portfolio','Portfolio',Briefcase,['editor']],['blog','Blog',Newspaper,['editor']],['seo','SEO',Search,['editor']]]],
   ['Admin',[['settings','Settings',Settings,[]],['users','Team',Users,[]],['activity','Activity log',History,[]],['system','Backups & redirects',Wrench,[]]]],
 ];
 const allowed=(u:Session,roles:Role[])=>u.role==='admin'||roles.includes(u.role);

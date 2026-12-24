@@ -1,35 +1,13 @@
 import Link from 'next/link';
 import {ArrowRight,Check,Clock,FileText,MessageCircle,ShieldCheck,Sparkles,Target,Users,Wallet} from 'lucide-react';
 import {Tag,FAQ,Checklist} from './Inner';
+import {getBlocks} from '../lib/blocks';
 import {serviceGroups} from '../lib/service-groups';
 import {services} from '../lib/content';
 import {aboutEngagement,aboutCapabilities,aboutIndustries,aboutMoreFaq,groupDescriptions,first30,servicesMoreFaq,contactProposal,contactMarkets,contactRouting,contactMoreFaq,aboutCommitments,aboutGlobal,groupSignals,contactCallPrep,contactWeAsk,contactOnboarding,contactFinalFaq,aboutNotDo,servicesIntro,contactResponse,aboutLastFaq,servicesLastFaq,contactLastFaq} from '../lib/page-content';
 
 /* ---------- About: the longer story ---------- */
-const aboutStory=[
-  ['How did Inventive Clicks start?','Inventive Clicks grew out of a simple frustration. Businesses were buying marketing, design and development from different suppliers who never spoke to each other: a website built without thinking about search, campaigns sending traffic to pages that could not convert it, brand work that looked good in a presentation and fell apart on a product page. The result was wasted budget and a client left to coordinate specialists who each believed their piece was finished. We set out to be the team that owns the whole outcome.'],
-  ['What do we actually do?','We plan and deliver digital growth work across thirty connected services: digital marketing strategy, SEO, PPC and paid social, social media marketing, influencer marketing, e-commerce and marketplace marketing, website and app development, UI/UX design, branding and graphic design, content creation, video and motion graphics, marketing automation, CRM integration, website maintenance and remote staffing. Clients choose one service or a connected scope; either way the thinking behind it is the same.'],
-  ['How do we work?','Every engagement starts with a conversation about the business goal, not the deliverable. From there we audit what already exists, write a proposal that lists the scope, review stages, responsibilities and measures of success, and deliver in stages so you see work early. Reporting is in plain language and always ends with a recommendation for what to do next. You own every account, file and website we touch.'],
-  ['Who do we work with?','Our clients range from clinics, staffing agencies and travel companies to tax and professional-services firms, e-commerce brands, local businesses and startups, in Pakistan and the United States. The industries differ; the need is the same: more of the right customers, found through search, social and referrals, converted by a website that works and served by a team that follows up.'],
-  ['What makes us different?','Three things. First, we connect disciplines that are usually sold separately, so strategy, creative and technology support one another. Second, we build for the way people search now, including Google, Google Maps, voice assistants and AI tools such as ChatGPT and Perplexity, not just the search results of five years ago. Third, we are transparent about scope, ownership and results, because long relationships are built on clarity rather than surprises.'],
-];
-const aboutValues=[
-  ['Clarity before activity','We define the problem and the purpose before building a list of deliverables.'],
-  ['Evidence over opinion','Audits, analytics and customer questions shape the plan; taste decides only what evidence cannot.'],
-  ['Built to be found','Every page, post and campaign is structured for search engines and AI assistants from the start.'],
-  ['Conversion is the point','Enquiry, booking and purchase journeys are designed in, not added at the end.'],
-  ['You own everything','Websites, ad accounts, data, designs and content stay in your name, always.'],
-  ['Plain-language reporting','You should understand what changed, why it matters and what we recommend next.'],
-];
-const aboutFaq:[string,string][]=[
-  ['Where is Inventive Clicks based?','We work from Pakistan and serve clients across Pakistan and the United States. Projects run online with calls, shared review links and plain-language reporting, so location never limits the work.'],
-  ['Do you work with small businesses or only larger companies?','Both. A local clinic, a single-location restaurant and a national staffing company have different budgets but the same need for clear scope and measurable results. Proposals are sized to the work required.'],
-  ['Can you take over from another agency?','Yes. We audit what exists, secure access to your accounts in your name, and plan a staged handover so campaigns, rankings and content are protected during the transition.'],
-  ['What does a first conversation involve?','Around thirty minutes on your goals, current challenges, audience, timeline and the resources already in place. You leave with a clear view of what we would recommend and what it would involve.'],
-  ['How do you charge?','By scope. After discovery we send a written proposal listing deliverables, timeline and fees. Ongoing services such as SEO, PPC management, social media and remote staffing are monthly; projects such as websites and branding are fixed-scope.'],
-  ['Do you build in-house or outsource?','Our core team covers strategy, SEO, paid media, social, content, design and development. Specialist partners are brought in for specific needs such as photography or video production, always under our management and quality control.'],
-];
-export function AboutStory(){return <div className="lf">
+export async function AboutStory(){const {aboutStory,aboutValues,aboutFaq,aboutEngagement,aboutCapabilities,aboutIndustries,aboutCommitments,aboutGlobal,aboutNotDo,aboutMoreFaq,aboutLastFaq}=(await getBlocks()).about;return <div className="lf">
   <section className="container inner-section"><div className="section-top"><div><Tag>OUR STORY</Tag><h2>Who is Inventive Clicks?</h2></div><p>A short, honest account of what we do, how we do it and why it works.</p></div><div className="lf-story">{aboutStory.map(([q,a])=><article className="reveal" key={q}><h3>{q}</h3><p>{a}</p></article>)}</div></section>
   <section className="container inner-section"><div className="section-top"><div><Tag>HOW AN ENGAGEMENT RUNS</Tag><h2>What is it like to work with us?</h2></div></div><div className="lf-story">{aboutEngagement.map(([q,a])=><article className="reveal" key={q}><h3>{q}</h3><p>{a}</p></article>)}</div></section>
   <section className="container inner-section lf-split"><div><Tag>CAPABILITIES</Tag><h2>What can the team do?</h2><p className="lf-muted">Eight capability areas, thirty services, one operating model.</p></div><ul className="lf-check">{aboutCapabilities.map(([t,d])=><li key={t}><Check size={16}/><span><strong>{t}:</strong> {d}</span></li>)}</ul></section>
