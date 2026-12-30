@@ -1,3 +1,4 @@
+import ExplainerVideo from '../../../components/ExplainerVideo';
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {ArrowRight,Smartphone,Search,Gauge,LayoutTemplate,ShieldCheck,PlugZap} from 'lucide-react';
@@ -46,7 +47,7 @@ export default async function Portfolio(){const projects=await getPortfolio();co
     <div className="pf-collage" aria-hidden="true">{hero.map((p,i)=><div key={p.slug} className={`pf-float f${i}`}><div className="pf-browser"><div className="pf-bar"><i/><i/><i/></div><img src={shotUrl(p,'sm')} alt="" width={800} height={500}/></div></div>)}</div>
   </section>
 
-  <section id="projects" className="container inner-section">
+  <ExplainerVideo id="page-portfolio"/><section id="projects" className="container inner-section">
     <div className="section-top"><div><Tag>SELECTED WORK</Tag><h2>Built for real businesses.</h2></div><p>Filter by industry and tap any screenshot to see it larger.</p></div>
     <PortfolioGrid projects={projects} sectors={sectors}/>
   </section>

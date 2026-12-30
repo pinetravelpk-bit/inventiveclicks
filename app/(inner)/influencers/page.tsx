@@ -1,3 +1,4 @@
+import ExplainerVideo from '../../../components/ExplainerVideo';
 import type {Metadata} from 'next';
 import {withSeo} from '../../../lib/cms';
 import Link from 'next/link';
@@ -27,7 +28,7 @@ export default function Influencers(){return <>
   <Breadcrumb items={[{label:'Influencers'}]}/>
   <PageHero eyebrow="INFLUENCER NETWORK" title="Creators and brands, matched with purpose." summary="Join our network of creators, or tell us about your brand and we will find influencers whose audience fits your goals, then manage the campaign from brief to results." icon={3}>
     <div className="inner-actions"><Link className="primary" href="#join">Join as an influencer <ArrowRight size={18}/></Link><Link className="outline" href="#brands">Hire influencers <ArrowRight size={17}/></Link></div>
-  </PageHero>
+  </PageHero><ExplainerVideo id="page-influencers"/>
 
   {featuredInfluencers.length>0&&<section className="container inner-section" id="creators">
     <div className="section-top"><div><Tag>FEATURED CREATORS</Tag><h2>Influencers in our network.</h2></div><p>Creators and talent represented by the Inventive Clicks team.</p></div>

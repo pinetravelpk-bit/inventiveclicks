@@ -1,3 +1,4 @@
+import ExplainerVideo from '../../../../components/ExplainerVideo';
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {Playfair_Display,Great_Vibes} from 'next/font/google';
@@ -41,7 +42,7 @@ export default function MariaZeb(){return <div className={`tz ${display.variable
     <a className="tz-scroll" href="#about" aria-label="Scroll to about"><ChevronDown/></a>
   </section>
 
-  <section id="about" className="tz-about tz-wrap">
+  <ExplainerVideo id="page-maria-zeb" label="MEET MARIA"/><section id="about" className="tz-about tz-wrap">
     <div className="tz-portrait"><span className="tz-brush big" aria-hidden="true"/><img src={maria.portrait} alt={`Portrait of ${maria.name}`} width={1000} height={1500}/></div>
     <div className="tz-about-copy">
       <p className="tz-script">Hello!</p>

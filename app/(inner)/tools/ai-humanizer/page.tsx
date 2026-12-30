@@ -1,3 +1,4 @@
+import ExplainerVideo from '../../../../components/ExplainerVideo';
 import type {Metadata} from 'next';
 import {withSeo} from '../../../../lib/cms';
 import Link from 'next/link';
@@ -50,7 +51,7 @@ export default function Page(){return <>
  <BreadcrumbData items={[{name:'Free Tools',path:'/tools'},{name:t.name,path:'/tools/'+t.slug}]}/>
  <Breadcrumb items={[{label:'Free Tools',href:'/tools'},{label:t.name}]}/>
  <section className="container tool-hero"><Tag>FREE AI WRITING TOOL</Tag><h1>Free <span className="ic-gradient">AI Humanizer</span></h1><p>Make AI-generated text sound like a person wrote it. Paste your draft, pick a tone, and get a rewrite with <strong>natural flow</strong>, <strong>varied sentences</strong> and <strong>plain, specific wording</strong>, while your meaning, facts and structure stay exactly as they were.</p></section>
- <section className="container tool-panel"><AiHumanizer/></section>
+ <section className="container tool-panel"><AiHumanizer/></section><ExplainerVideo id="page-ai-humanizer" label="HOW IT WORKS"/>
 
  <section className="container inner-section"><div className="section-top"><div><Tag>HOW IT WORKS</Tag><h2>How do you humanize AI text?</h2></div><p>Three steps, no account. It runs on your device, so it is instant and private.</p></div>
   <div className="lf-approach">{steps.map(([h,p],i)=><article className="lf-step reveal" key={h}><span>0{i+1}</span><h3>{h}</h3><p>{p}</p></article>)}</div></section>
