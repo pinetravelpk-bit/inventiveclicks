@@ -17,7 +17,7 @@ export default function ExplainerVideo({id,label='WATCH THE EXPLAINER'}:{id:stri
   if(!v)return null;
   const base=`/videos/${id}-web`;
   return <section className="container inner-section explainer-video">
-    <div className="section-top"><div><Tag>{label}</Tag><h2>{v.title}</h2></div><p>{v.description}</p></div>
+    <div className="section-top"><div><Tag>{label}</Tag><h2>{v.title}</h2></div><p>A {Math.max(1,Math.round(v.duration/60))}-minute overview with captions. Press play to watch.</p></div>
     <div className="ev-frame">
       <video controls preload="none" playsInline poster={base+'.jpg'} width={1920} height={1080}>
         <source src={base+'.mp4'} type="video/mp4"/>
